@@ -1,0 +1,343 @@
+{
+ "begriffe": {
+  "kontakt": {
+   "name": "Kontakt",
+   "klasse": "Objekt",
+   "definition": "Ein Kontakt ist eine einzelne Person, mit der das Unternehmen in Verbindung steht.",
+   "andere": [],
+   "ober": null,
+   "belege": [
+    "R1"
+   ]
+  },
+  "firma": {
+   "name": "Firma",
+   "klasse": "Objekt",
+   "definition": "Eine Firma ist ein Unternehmen, dem Kontakte und Deals zugeordnet werden.",
+   "andere": [
+    "Account"
+   ],
+   "ober": null,
+   "belege": [
+    "R2"
+   ]
+  },
+  "deal": {
+   "name": "Deal",
+   "klasse": "Objekt",
+   "definition": "Ein Deal ist eine mögliche Beauftragung durch eine Firma.",
+   "andere": [
+    "Verkaufschance"
+   ],
+   "ober": null,
+   "belege": [
+    "R3"
+   ]
+  },
+  "mql": {
+   "name": "Marketing-qualifiziert",
+   "klasse": "Status",
+   "definition": "Ein Kontakt ist marketing-qualifiziert, wenn er ein Erstgespräch angefragt hat.",
+   "andere": [
+    "MQL"
+   ],
+   "ober": null,
+   "belege": [
+    "R4"
+   ],
+   "abgrenzung": "Sagt nichts über Bedarf oder Budget; das prüft erst der Vertrieb."
+  },
+  "sql": {
+   "name": "Vertriebsqualifiziert",
+   "klasse": "Status",
+   "definition": "Ein Kontakt ist vertriebsqualifiziert, wenn der Vertrieb Bedarf und Budget bestätigt hat.",
+   "andere": [
+    "SQL"
+   ],
+   "ober": null,
+   "belege": [
+    "R5"
+   ],
+   "abgrenzung": "Nicht zu verwechseln mit marketing-qualifiziert: Dort genügt eine Anfrage."
+  },
+  "angebot": {
+   "name": "Angebot",
+   "klasse": "Status",
+   "definition": "Angebot ist die Phase, in der ein Deal nach Klärung der Pflichtangaben ein Angebot erhält.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "bedarf": {
+   "name": "Bestätigter Bedarf",
+   "klasse": "Merkmal",
+   "definition": "Bestätigter Bedarf hält fest, dass der Kontakt die Leistung braucht.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "budget": {
+   "name": "Bestätigtes Budget",
+   "klasse": "Merkmal",
+   "definition": "Bestätigtes Budget hält fest, dass Geld für die Leistung vorgesehen ist.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "entscheider": {
+   "name": "Entscheider",
+   "klasse": "Merkmal",
+   "definition": "Entscheider ist die Angabe, wer auf Kundenseite über den Auftrag entscheidet.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "zieltermin": {
+   "name": "Zieltermin",
+   "klasse": "Merkmal",
+   "definition": "Zieltermin ist das Datum, zu dem der Abschluss erwartet wird.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "marketing": {
+   "name": "Marketing",
+   "klasse": "Rolle",
+   "definition": "Marketing ist das Team, das marketing-qualifizierte Kontakte an den Vertrieb übergibt.",
+   "andere": [],
+   "ober": null,
+   "belege": [
+    "R6"
+   ]
+  }
+ },
+ "aussagen": {
+  "R1": {
+   "text": "Ein Kontakt ist eine einzelne Person, mit der wir in Verbindung stehen.",
+   "art": "Definition",
+   "begriffe": [
+    "kontakt"
+   ],
+   "quellen": [
+    [
+     "regeln.md",
+     "Zeile 5",
+     "2026-03-02",
+     "Ein Kontakt ist eine einzelne Person, mit der wir in Verbindung stehen."
+    ]
+   ]
+  },
+  "R2": {
+   "text": "Eine Firma ist ein Unternehmen, dem Kontakte und Deals zugeordnet werden.",
+   "art": "Definition",
+   "begriffe": [
+    "firma",
+    "kontakt",
+    "deal"
+   ],
+   "gilt_fuer": [
+    "firma"
+   ],
+   "quellen": [
+    [
+     "regeln.md",
+     "Zeile 7",
+     "2026-03-02",
+     "Eine Firma ist ein Unternehmen, dem Kontakte und Deals zugeordnet werden."
+    ]
+   ]
+  },
+  "R3": {
+   "text": "Ein Deal ist eine mögliche Beauftragung durch eine Firma.",
+   "art": "Definition",
+   "begriffe": [
+    "deal",
+    "firma"
+   ],
+   "gilt_fuer": [
+    "deal"
+   ],
+   "quellen": [
+    [
+     "regeln.md",
+     "Zeile 9",
+     "2026-03-02",
+     "Ein Deal ist eine mögliche Beauftragung durch eine Firma."
+    ]
+   ]
+  },
+  "R4": {
+   "text": "Marketing-qualifiziert ist ein Kontakt, der ein Erstgespräch angefragt hat.",
+   "art": "Definition",
+   "begriffe": [
+    "mql",
+    "kontakt"
+   ],
+   "gilt_fuer": [
+    "mql"
+   ],
+   "quellen": [
+    [
+     "regeln.md",
+     "Zeile 11",
+     "2026-03-02",
+     "Marketing-qualifiziert ist ein Kontakt, der ein Erstgespräch angefragt hat."
+    ]
+   ]
+  },
+  "R5": {
+   "text": "Vertriebsqualifiziert ist ein Kontakt erst, wenn der Vertrieb Bedarf und Budget bestätigt hat.",
+   "art": "Definition",
+   "begriffe": [
+    "sql",
+    "kontakt",
+    "bedarf",
+    "budget"
+   ],
+   "gilt_fuer": [
+    "sql"
+   ],
+   "quellen": [
+    [
+     "regeln.md",
+     "Zeile 13",
+     "2026-03-02",
+     "Vertriebsqualifiziert ist ein Kontakt erst, wenn der Vertrieb Bedarf und Budget bestätigt hat."
+    ]
+   ]
+  },
+  "R6": {
+   "text": "Das Marketing übergibt marketing-qualifizierte Kontakte an den Vertrieb.",
+   "art": "Regel",
+   "begriffe": [
+    "marketing",
+    "mql"
+   ],
+   "quellen": [
+    [
+     "regeln.md",
+     "Zeile 15",
+     "2026-03-02",
+     "Das Marketing übergibt marketing-qualifizierte Kontakte an den Vertrieb."
+    ]
+   ]
+  },
+  "R7": {
+   "text": "Ein Deal darf nur in die Phase Angebot, wenn ein Entscheider bekannt ist.",
+   "art": "Regel",
+   "begriffe": [
+    "angebot",
+    "deal",
+    "entscheider"
+   ],
+   "gilt_fuer": [
+    "angebot"
+   ],
+   "quellen": [
+    [
+     "regeln.md",
+     "Zeile 17",
+     "2026-03-02",
+     "Ein Deal darf nur in die Phase Angebot, wenn ein Entscheider bekannt ist."
+    ]
+   ]
+  },
+  "N1": {
+   "text": "Ein Deal darf nur in die Phase Angebot, wenn ein Entscheider bekannt und ein Zieltermin eingetragen ist.",
+   "art": "Regel",
+   "begriffe": [
+    "angebot",
+    "deal",
+    "entscheider",
+    "zieltermin"
+   ],
+   "gilt_fuer": [
+    "angebot"
+   ],
+   "quellen": [
+    [
+     "nachtrag.md",
+     "Zeile 5",
+     "2026-06-15",
+     "Ein Deal darf nur in die Phase Angebot, wenn ein Entscheider bekannt und ein Zieltermin eingetragen ist."
+    ]
+   ]
+  }
+ },
+ "beziehungen": [
+  [
+   "mql",
+   "giltFuerObjekt",
+   "kontakt",
+   [
+    "R4"
+   ]
+  ],
+  [
+   "sql",
+   "giltFuerObjekt",
+   "kontakt",
+   [
+    "R5"
+   ]
+  ],
+  [
+   "angebot",
+   "giltFuerObjekt",
+   "deal",
+   [
+    "R7",
+    "N1"
+   ]
+  ],
+  [
+   "sql",
+   "erfordert",
+   "bedarf",
+   [
+    "R5"
+   ]
+  ],
+  [
+   "sql",
+   "erfordert",
+   "budget",
+   [
+    "R5"
+   ]
+  ],
+  [
+   "angebot",
+   "erfordert",
+   "entscheider",
+   [
+    "R7",
+    "N1"
+   ]
+  ],
+  [
+   "angebot",
+   "erfordert",
+   "zieltermin",
+   [
+    "N1"
+   ]
+  ],
+  [
+   "marketing",
+   "uebergibt",
+   "mql",
+   [
+    "R6"
+   ]
+  ]
+ ],
+ "gegensaetze": [
+  {
+   "a": "N1",
+   "b": "R7",
+   "art": "aktualisiert",
+   "grund": "Der Zieltermin ist als Pflichtangabe hinzugekommen."
+  }
+ ]
+}

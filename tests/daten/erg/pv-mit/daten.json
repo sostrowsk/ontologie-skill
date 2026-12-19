@@ -1,0 +1,1057 @@
+{
+ "begriffe": {
+  "anlage": {
+   "name": "PV-Anlage",
+   "klasse": "Komponente",
+   "definition": "Eine PV-Anlage ist ein System zur Umwandlung von Sonnenlicht in elektrische Energie. Zu ihren typischen Bestandteilen gehören PV-Module, Wechselrichter, Unterkonstruktion und Zähler, wobei die Ausstattung von der Anlagenart abhängt.",
+   "andere": [
+    "Photovoltaikanlage",
+    "Solarstromanlage"
+   ],
+   "en": "photovoltaic system",
+   "ober": null,
+   "belege": [
+    "N1"
+   ]
+  },
+  "modul": {
+   "name": "PV-Modul",
+   "klasse": "Komponente",
+   "definition": "Ein PV-Modul ist ein Bauteil aus verschalteten Solarzellen, das Sonnenlicht in Gleichstrom umwandelt.",
+   "andere": [
+    "Solarmodul",
+    "Photovoltaikmodul"
+   ],
+   "en": "solar module",
+   "ober": null,
+   "belege": []
+  },
+  "wr": {
+   "name": "Wechselrichter",
+   "klasse": "Komponente",
+   "definition": "Ein Wechselrichter wandelt Gleichstrom in Wechselstrom um.",
+   "andere": [
+    "WR"
+   ],
+   "en": "inverter",
+   "ober": null,
+   "belege": [
+    "N2"
+   ]
+  },
+  "hybrid": {
+   "name": "Hybridwechselrichter",
+   "klasse": "Komponente",
+   "definition": "Ein Hybridwechselrichter ist ein Wechselrichter, der zusätzlich einen Batteriespeicher laden kann.",
+   "andere": [],
+   "en": "hybrid inverter",
+   "ober": "wr",
+   "belege": [
+    "N3"
+   ]
+  },
+  "mikro": {
+   "name": "Modulwechselrichter",
+   "klasse": "Komponente",
+   "definition": "Ein Modulwechselrichter ist ein Wechselrichter für ein einzelnes oder wenige PV-Module, der üblicherweise direkt am Modul oder in dessen Nähe montiert wird.",
+   "andere": [
+    "Microwechselrichter",
+    "Mikrowechselrichter"
+   ],
+   "en": "microinverter",
+   "ober": "wr",
+   "belege": [
+    "W7"
+   ]
+  },
+  "string": {
+   "name": "Stringwechselrichter",
+   "klasse": "Komponente",
+   "definition": "Ein Stringwechselrichter ist ein Wechselrichter, an den ein oder mehrere Stränge in Reihe geschalteter PV-Module angeschlossen sind.",
+   "andere": [
+    "Strangwechselrichter"
+   ],
+   "en": "string inverter",
+   "ober": "wr",
+   "belege": []
+  },
+  "opti": {
+   "name": "Leistungsoptimierer",
+   "klasse": "Komponente",
+   "definition": "Ein Leistungsoptimierer ist ein elektronisches Gerät, das den elektrischen Arbeitspunkt eines oder mehrerer PV-Module optimiert und dadurch Ertragsverluste bei Teilverschattung verringern kann.",
+   "andere": [],
+   "en": "power optimizer",
+   "ober": null,
+   "belege": []
+  },
+  "uk": {
+   "name": "Unterkonstruktion",
+   "klasse": "Komponente",
+   "definition": "Die Unterkonstruktion ist das Montagesystem, das PV-Module trägt und befestigt, beispielsweise auf Dächern, an Fassaden oder auf Freiflächen.",
+   "andere": [
+    "Montagesystem"
+   ],
+   "en": "mounting system",
+   "ober": null,
+   "belege": []
+  },
+  "zaehler": {
+   "name": "Zähler",
+   "klasse": "Komponente",
+   "definition": "Ein Zähler misst elektrische Energiemengen, etwa Netzbezug und Netzeinspeisung.",
+   "andere": [
+    "Stromzähler"
+   ],
+   "en": "electricity meter",
+   "ober": null,
+   "belege": []
+  },
+  "speicher": {
+   "name": "Stromspeicher",
+   "klasse": "Komponente",
+   "definition": "Ein Stromspeicher nimmt elektrische Energie auf und gibt sie zeitversetzt wieder ab; bei PV-Anlagen ist er meist eine Batterie.",
+   "andere": [
+    "Batteriespeicher",
+    "Speicher"
+   ],
+   "en": "battery storage",
+   "ober": null,
+   "belege": []
+  },
+  "wp": {
+   "name": "Wärmepumpe",
+   "klasse": "Komponente",
+   "definition": "Eine Wärmepumpe überträgt unter Einsatz von Antriebsenergie Wärme von einem niedrigeren auf ein höheres Temperaturniveau. Bei elektrisch betriebenen Wärmepumpen dient Strom als Antriebsenergie.",
+   "andere": [],
+   "en": "heat pump",
+   "ober": null,
+   "belege": []
+  },
+  "wallbox": {
+   "name": "Wallbox mit Überschussladen",
+   "klasse": "Komponente",
+   "definition": "Eine Wallbox mit Überschussladen ist eine Ladestation für Elektroautos, die das Laden am gerade überschüssigen Solarstrom ausrichtet.",
+   "andere": [],
+   "en": "wallbox with surplus charging",
+   "ober": null,
+   "belege": []
+  },
+  "dc": {
+   "name": "Gleichstrom",
+   "klasse": "Stromart",
+   "definition": "Gleichstrom ist im strengen elektrotechnischen Sinn elektrischer Strom, dessen Stärke und Richtung zeitlich konstant sind.",
+   "andere": [
+    "DC"
+   ],
+   "en": "direct current",
+   "ober": null,
+   "belege": []
+  },
+  "ac": {
+   "name": "Wechselstrom",
+   "klasse": "Stromart",
+   "definition": "Wechselstrom ist elektrischer Strom, dessen zeitlicher Verlauf periodisch ist und dessen Mittelwert über eine vollständige Periode null beträgt.",
+   "andere": [
+    "AC"
+   ],
+   "en": "alternating current",
+   "ober": null,
+   "belege": []
+  },
+  "ertrag": {
+   "name": "Stromertrag",
+   "klasse": "Groesse",
+   "definition": "Der Stromertrag ist die in einem Zeitraum von der PV-Anlage erzeugte elektrische Energie.",
+   "andere": [
+    "Ertrag",
+    "Erzeugter Solarstrom"
+   ],
+   "en": "energy yield",
+   "ober": null,
+   "belege": []
+  },
+  "jahr": {
+   "name": "Jahresertrag",
+   "klasse": "Groesse",
+   "definition": "Der Jahresertrag ist die in einem Jahr von der PV-Anlage erzeugte elektrische Energie.",
+   "andere": [],
+   "en": "annual yield",
+   "ober": "ertrag",
+   "belege": []
+  },
+  "spez": {
+   "name": "Spezifischer Ertrag",
+   "klasse": "Groesse",
+   "definition": "Der spezifische Ertrag ist der Stromertrag je installierter Nennleistung und wird in kWh pro kWp angegeben.",
+   "andere": [
+    "Spezifische Ertragszahl"
+   ],
+   "en": "specific yield",
+   "ober": null,
+   "belege": [
+    "W9"
+   ]
+  },
+  "nenn": {
+   "name": "Nennleistung",
+   "klasse": "Groesse",
+   "definition": "Die in kWp angegebene Nennleistung einer PV-Anlage ist die Summe der maximalen elektrischen Leistungen ihrer PV-Module unter Standardtestbedingungen (STC).",
+   "andere": [
+    "Peakleistung"
+   ],
+   "en": "peak power",
+   "ober": null,
+   "belege": []
+  },
+  "leistung": {
+   "name": "Modulleistung",
+   "klasse": "Groesse",
+   "definition": "Die Modulleistung ist die elektrische Leistung, die ein PV-Modul unter den jeweiligen Betriebsbedingungen abgibt.",
+   "andere": [],
+   "en": "module power output",
+   "ober": null,
+   "belege": []
+  },
+  "ev": {
+   "name": "Eigenverbrauch",
+   "klasse": "Groesse",
+   "definition": "Der Eigenverbrauch ist die Menge des erzeugten Solarstroms, die vor Ort selbst genutzt wird.",
+   "andere": [
+    "Selbst genutzter Solarstrom"
+   ],
+   "en": "self-consumption",
+   "ober": null,
+   "belege": [
+    "N8",
+    "N9"
+   ]
+  },
+  "evq": {
+   "name": "Eigenverbrauchsquote",
+   "klasse": "Groesse",
+   "definition": "Die Eigenverbrauchsquote ist der selbst genutzte Solarstrom geteilt durch den erzeugten Solarstrom.",
+   "andere": [
+    "Eigenverbrauchsanteil"
+   ],
+   "en": "self-consumption rate",
+   "ober": null,
+   "belege": [
+    "N8"
+   ]
+  },
+  "aut": {
+   "name": "Autarkiegrad",
+   "klasse": "Groesse",
+   "definition": "Der Autarkiegrad ist der selbst genutzte Solarstrom geteilt durch den Gesamtverbrauch.",
+   "andere": [
+    "Autarkie"
+   ],
+   "en": "degree of self-sufficiency",
+   "ober": null,
+   "belege": [
+    "N9"
+   ]
+  },
+  "gv": {
+   "name": "Gesamtverbrauch",
+   "klasse": "Groesse",
+   "definition": "Der Gesamtverbrauch ist die gesamte in einem Zeitraum verbrauchte elektrische Energie, unabhängig von ihrer Herkunft.",
+   "andere": [
+    "Stromverbrauch"
+   ],
+   "en": "total consumption",
+   "ober": null,
+   "belege": []
+  },
+  "nacht": {
+   "name": "Nächtliche Last",
+   "klasse": "Groesse",
+   "definition": "Die nächtliche Last ist die während der Nacht von einem Verbraucher oder Verbrauchersystem beanspruchte elektrische Leistung. Ihr zeitliches Integral ergibt den nächtlichen Energiebedarf.",
+   "andere": [],
+   "en": "night-time load",
+   "ober": null,
+   "belege": []
+  },
+  "kap": {
+   "name": "Speicherkapazität",
+   "klasse": "Groesse",
+   "definition": "Die Speicherkapazität ist die Energiemenge, die ein Stromspeicher aufnehmen kann, angegeben in kWh.",
+   "andere": [
+    "Speichergröße"
+   ],
+   "en": "storage capacity",
+   "ober": null,
+   "belege": []
+  },
+  "einsp": {
+   "name": "Netzeinspeisung",
+   "klasse": "Groesse",
+   "definition": "Die Netzeinspeisung ist die Strommenge, die eine PV-Anlage in das öffentliche Netz abgibt.",
+   "andere": [],
+   "en": "grid feed-in",
+   "ober": null,
+   "belege": [
+    "W11"
+   ]
+  },
+  "bezug": {
+   "name": "Netzbezug",
+   "klasse": "Groesse",
+   "definition": "Der Netzbezug ist die Strommenge, die aus dem öffentlichen Netz bezogen wird.",
+   "andere": [],
+   "en": "grid consumption",
+   "ober": null,
+   "belege": []
+  },
+  "verg": {
+   "name": "Einspeisevergütung",
+   "klasse": "Groesse",
+   "definition": "Die Einspeisevergütung ist der Geldbetrag, der für in das Netz eingespeisten Strom gezahlt wird.",
+   "andere": [],
+   "en": "feed-in tariff",
+   "ober": null,
+   "belege": [
+    "W11"
+   ]
+  },
+  "ausr": {
+   "name": "Ausrichtung",
+   "klasse": "Bedingung",
+   "definition": "Die Ausrichtung gibt an, in welche Himmelsrichtung oder Himmelsrichtungen die PV-Module oder Dachflächen einer PV-Anlage zeigen.",
+   "andere": [
+    "Dachausrichtung"
+   ],
+   "en": "orientation",
+   "ober": null,
+   "belege": []
+  },
+  "sued": {
+   "name": "Südausrichtung",
+   "klasse": "Bedingung",
+   "definition": "Südausrichtung bezeichnet die Ausrichtung einer Dachfläche oder der lichtempfangenden Vorderseite von PV-Modulen nach Süden.",
+   "andere": [
+    "Süddach"
+   ],
+   "en": "south-facing orientation",
+   "ober": "ausr",
+   "belege": []
+  },
+  "ow": {
+   "name": "Ost-West-Ausrichtung",
+   "klasse": "Bedingung",
+   "definition": "Bei Ost-West-Ausrichtung zeigt ein Teil der PV-Module nach Osten und ein Teil nach Westen.",
+   "andere": [
+    "Ost-West-Dach"
+   ],
+   "en": "east-west orientation",
+   "ober": "ausr",
+   "belege": []
+  },
+  "neig": {
+   "name": "Dachneigung",
+   "klasse": "Bedingung",
+   "definition": "Die Dachneigung ist der Winkel der Dachfläche gegenüber der Waagerechten.",
+   "andere": [],
+   "en": "roof pitch",
+   "ober": null,
+   "belege": []
+  },
+  "schatten": {
+   "name": "Verschattung",
+   "klasse": "Bedingung",
+   "definition": "Verschattung liegt vor, wenn Schatten auf PV-Module fällt und die einfallende Sonnenstrahlung mindert.",
+   "andere": [
+    "Schatten"
+   ],
+   "en": "shading",
+   "ober": null,
+   "belege": []
+  },
+  "teil": {
+   "name": "Teilverschattung",
+   "klasse": "Bedingung",
+   "definition": "Teilverschattung ist Verschattung, die nur einen Teil der Module oder Modulflächen einer PV-Anlage trifft.",
+   "andere": [],
+   "en": "partial shading",
+   "ober": "schatten",
+   "belege": []
+  },
+  "temp": {
+   "name": "Modultemperatur",
+   "klasse": "Bedingung",
+   "definition": "Die Modultemperatur ist die Temperatur eines PV-Moduls.",
+   "andere": [],
+   "en": "module temperature",
+   "ober": null,
+   "belege": []
+  }
+ },
+ "aussagen": {
+  "N1": {
+   "text": "Eine PV-Anlage besteht aus Modulen, Wechselrichter, Unterkonstruktion und Zähler.",
+   "art": "Definition",
+   "begriffe": [
+    "anlage",
+    "modul",
+    "wr",
+    "uk",
+    "zaehler"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 3",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N2": {
+   "text": "Der Wechselrichter (WR, englisch inverter) macht aus Gleichstrom Wechselstrom.",
+   "art": "Definition",
+   "begriffe": [
+    "wr",
+    "dc",
+    "ac"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 3",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N3": {
+   "text": "Hybridwechselrichter können zusätzlich einen Batteriespeicher laden.",
+   "art": "Regel",
+   "begriffe": [
+    "hybrid",
+    "speicher"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 3",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N4": {
+   "text": "Verschattung senkt den Ertrag stark.",
+   "art": "Regel",
+   "begriffe": [
+    "schatten",
+    "ertrag"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 4",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N5": {
+   "text": "Bei Teilverschattung helfen Leistungsoptimierer oder Modulwechselrichter.",
+   "art": "Empfehlung",
+   "begriffe": [
+    "teil",
+    "opti",
+    "mikro"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 4",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N6": {
+   "text": "Faustregel: Der Speicher sollte etwa 1 kWh je 1.000 kWh Jahresverbrauch haben.",
+   "art": "Empfehlung",
+   "begriffe": [
+    "speicher",
+    "kap",
+    "gv"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 5",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N7": {
+   "text": "Beispielanlage: 9,8 kWp, Ost-West-Dach, 10-kWh-Speicher, Eigenverbrauch 62 %.",
+   "art": "Beispiel",
+   "begriffe": [
+    "anlage",
+    "nenn",
+    "ow",
+    "speicher",
+    "kap",
+    "evq"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 6",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N8": {
+   "text": "Eigenverbrauchsquote = selbst genutzter Solarstrom / erzeugter Solarstrom.",
+   "art": "Definition",
+   "begriffe": [
+    "evq",
+    "ev",
+    "ertrag"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 7",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N9": {
+   "text": "Autarkiegrad = selbst genutzter Solarstrom / Gesamtverbrauch.",
+   "art": "Definition",
+   "begriffe": [
+    "aut",
+    "ev",
+    "gv"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 7",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N10": {
+   "text": "Eigenverbrauchsquote und Autarkiegrad werden ständig verwechselt.",
+   "art": "Hinweis",
+   "begriffe": [
+    "evq",
+    "aut"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 7",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "N11": {
+   "text": "Süddächer bringen den höchsten Jahresertrag.",
+   "art": "Regel",
+   "begriffe": [
+    "sued",
+    "jahr"
+   ],
+   "quellen": [
+    [
+     "notizen-beratung.md",
+     "Zeile 8",
+     "2026-03-12"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W1": {
+   "text": "Ost-West-Dächer liefern weniger Jahresertrag als Süddächer, verteilen die Erzeugung aber besser über den Tag und erhöhen so den Eigenverbrauch.",
+   "art": "Regel",
+   "begriffe": [
+    "ow",
+    "sued",
+    "jahr",
+    "ev"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:04]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W2": {
+   "text": "Ein Stromspeicher erhöht Eigenverbrauchsanteil und Autarkie.",
+   "art": "Regel",
+   "begriffe": [
+    "speicher",
+    "evq",
+    "aut"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:11]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W3": {
+   "text": "Ein Stromspeicher lohnt sich finanziell nicht immer.",
+   "art": "Hinweis",
+   "begriffe": [
+    "speicher"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:11]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W4": {
+   "text": "Früher wurde 1 kWh Speicher je 1.000 kWh Verbrauch empfohlen.",
+   "art": "Hinweis",
+   "begriffe": [
+    "speicher",
+    "kap",
+    "gv"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:15]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W5": {
+   "text": "Heute wird geraten, den Speicher an der nächtlichen Last auszurichten; große Speicher stehen im Winter leer.",
+   "art": "Empfehlung",
+   "begriffe": [
+    "speicher",
+    "kap",
+    "nacht"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:15]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W6": {
+   "text": "Eine Wärmepumpe oder eine Wallbox mit Überschussladen steigert den Eigenverbrauch.",
+   "art": "Regel",
+   "begriffe": [
+    "wp",
+    "wallbox",
+    "ev"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:22]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W7": {
+   "text": "Microwechselrichter sitzen direkt am Modul.",
+   "art": "Definition",
+   "begriffe": [
+    "mikro",
+    "modul"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:27]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W8": {
+   "text": "Microwechselrichter begrenzen Ertragsverluste durch Schatten, kosten aber mehr als ein Stringwechselrichter.",
+   "art": "Regel",
+   "begriffe": [
+    "mikro",
+    "schatten",
+    "string"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:27]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W9": {
+   "text": "Die spezifische Ertragszahl wird in kWh pro kWp angegeben und hängt von Ausrichtung, Dachneigung und Verschattung ab.",
+   "art": "Definition",
+   "begriffe": [
+    "spez",
+    "nenn",
+    "ertrag",
+    "ausr",
+    "neig",
+    "schatten"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:31]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W10": {
+   "text": "Hohe Modultemperaturen senken die Leistung.",
+   "art": "Regel",
+   "begriffe": [
+    "temp",
+    "leistung"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:31]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W11": {
+   "text": "Einspeisevergütung gibt es für Strom, der ins Netz geht.",
+   "art": "Definition",
+   "begriffe": [
+    "verg",
+    "einsp"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:40]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  },
+  "W12": {
+   "text": "Wer viel selbst verbraucht, bekommt weniger Einspeisevergütung, spart aber teureren Netzbezug.",
+   "art": "Regel",
+   "begriffe": [
+    "ev",
+    "verg",
+    "bezug"
+   ],
+   "quellen": [
+    [
+     "webinar-2026-09.md",
+     "[00:40]",
+     "2026-09-08"
+    ]
+   ],
+   "pruefstatus": "an der Quelle geprüft"
+  }
+ },
+ "beziehungen": [
+  [
+   "anlage",
+   "bestehtAus",
+   "modul",
+   [
+    "N1"
+   ]
+  ],
+  [
+   "anlage",
+   "bestehtAus",
+   "wr",
+   [
+    "N1"
+   ]
+  ],
+  [
+   "anlage",
+   "bestehtAus",
+   "uk",
+   [
+    "N1"
+   ]
+  ],
+  [
+   "anlage",
+   "bestehtAus",
+   "zaehler",
+   [
+    "N1"
+   ]
+  ],
+  [
+   "wr",
+   "wandeltUm",
+   "dc",
+   [
+    "N2"
+   ]
+  ],
+  [
+   "wr",
+   "gibtAb",
+   "ac",
+   [
+    "N2"
+   ]
+  ],
+  [
+   "hybrid",
+   "laedt",
+   "speicher",
+   [
+    "N3"
+   ]
+  ],
+  [
+   "schatten",
+   "senkt",
+   "ertrag",
+   [
+    "N4"
+   ]
+  ],
+  [
+   "opti",
+   "mindertVerlusteDurch",
+   "teil",
+   [
+    "N5"
+   ]
+  ],
+  [
+   "mikro",
+   "mindertVerlusteDurch",
+   "teil",
+   [
+    "N5"
+   ]
+  ],
+  [
+   "mikro",
+   "mindertVerlusteDurch",
+   "schatten",
+   [
+    "W8"
+   ]
+  ],
+  [
+   "mikro",
+   "sitztAn",
+   "modul",
+   [
+    "W7"
+   ]
+  ],
+  [
+   "mikro",
+   "teurerAls",
+   "string",
+   [
+    "W8"
+   ]
+  ],
+  [
+   "evq",
+   "berechnetAus",
+   "ev",
+   [
+    "N8"
+   ]
+  ],
+  [
+   "evq",
+   "berechnetAus",
+   "ertrag",
+   [
+    "N8"
+   ]
+  ],
+  [
+   "aut",
+   "berechnetAus",
+   "ev",
+   [
+    "N9"
+   ]
+  ],
+  [
+   "aut",
+   "berechnetAus",
+   "gv",
+   [
+    "N9"
+   ]
+  ],
+  [
+   "evq",
+   "nichtVerwechselnMit",
+   "aut",
+   [
+    "N10"
+   ]
+  ],
+  [
+   "sued",
+   "ertragreicherAls",
+   "ow",
+   [
+    "W1",
+    "N11"
+   ]
+  ],
+  [
+   "ow",
+   "erhoeht",
+   "ev",
+   [
+    "W1"
+   ]
+  ],
+  [
+   "speicher",
+   "erhoeht",
+   "evq",
+   [
+    "W2"
+   ]
+  ],
+  [
+   "speicher",
+   "erhoeht",
+   "aut",
+   [
+    "W2"
+   ]
+  ],
+  [
+   "wp",
+   "erhoeht",
+   "ev",
+   [
+    "W6"
+   ]
+  ],
+  [
+   "wallbox",
+   "erhoeht",
+   "ev",
+   [
+    "W6"
+   ]
+  ],
+  [
+   "kap",
+   "bemessenNach",
+   "nacht",
+   [
+    "W5"
+   ]
+  ],
+  [
+   "spez",
+   "berechnetAus",
+   "nenn",
+   [
+    "W9"
+   ]
+  ],
+  [
+   "spez",
+   "berechnetAus",
+   "ertrag",
+   [
+    "W9"
+   ]
+  ],
+  [
+   "spez",
+   "haengtAbVon",
+   "ausr",
+   [
+    "W9"
+   ]
+  ],
+  [
+   "spez",
+   "haengtAbVon",
+   "neig",
+   [
+    "W9"
+   ]
+  ],
+  [
+   "spez",
+   "haengtAbVon",
+   "schatten",
+   [
+    "W9"
+   ]
+  ],
+  [
+   "temp",
+   "senkt",
+   "leistung",
+   [
+    "W10"
+   ]
+  ],
+  [
+   "ev",
+   "senkt",
+   "verg",
+   [
+    "W12"
+   ]
+  ],
+  [
+   "ev",
+   "senkt",
+   "bezug",
+   [
+    "W12"
+   ]
+  ]
+ ],
+ "gegensaetze": [
+  {
+   "a": "W5",
+   "b": "N6",
+   "art": "aktualisiert",
+   "grund": "Das Webinar vom 08.09.2026 nennt die Faustregel 1 kWh je 1.000 kWh ausdrücklich als früheren Rat und richtet den Speicher nun an der nächtlichen Last aus."
+  }
+ ]
+}

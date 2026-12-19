@@ -1,0 +1,280 @@
+{
+ "begriffe": {
+  "b1": {
+   "name": "Erst fragen, dann bauen",
+   "klasse": "Beitrag",
+   "definition": "Textbeitrag, der empfiehlt, Abläufe vor der Softwareauswahl aufzuschreiben.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "b2": {
+   "name": "Drei Fehler bei der Einführung",
+   "klasse": "Beitrag",
+   "definition": "Dokumentbeitrag über Fehler bei der Softwareeinführung.",
+   "andere": [],
+   "ober": null,
+   "belege": [
+    "L3",
+    "L4"
+   ]
+  },
+  "prozess": {
+   "name": "Prozessanalyse",
+   "klasse": "Thema",
+   "definition": "Prozessanalyse ist das Erfassen und Bewerten bestehender Abläufe.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "einfuehrung": {
+   "name": "Softwareeinführung",
+   "klasse": "Thema",
+   "definition": "Softwareeinführung ist der Weg von der Auswahl bis zur Nutzung eines Programms.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "frage": {
+   "name": "Frage",
+   "klasse": "Einstieg",
+   "definition": "Der Beitrag beginnt mit einer Frage an die Lesenden.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "fehler": {
+   "name": "Eigener Fehler",
+   "klasse": "Einstieg",
+   "definition": "Der Beitrag beginnt mit einem selbst gemachten Fehler.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "text": {
+   "name": "Textbeitrag",
+   "klasse": "Format",
+   "definition": "Ein Textbeitrag besteht nur aus Text.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "dok": {
+   "name": "Dokumentbeitrag",
+   "klasse": "Format",
+   "definition": "Ein Dokumentbeitrag zeigt eine durchblätterbare Datei.",
+   "andere": [
+    "Karussell"
+   ],
+   "ober": null,
+   "belege": []
+  },
+  "gf": {
+   "name": "Geschäftsführung",
+   "klasse": "Zielgruppe",
+   "definition": "Geschäftsführung bezeichnet die Leitung eines Unternehmens.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  },
+  "it": {
+   "name": "IT-Leitung",
+   "klasse": "Zielgruppe",
+   "definition": "IT-Leitung bezeichnet die Verantwortung für die IT eines Unternehmens.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  }
+ },
+ "aussagen": {
+  "L1": {
+   "text": "Beitrag „Erst fragen, dann bauen“ behandelt Prozessanalyse und richtet sich an Geschäftsführungen.",
+   "art": "Merkmal",
+   "begriffe": [
+    "b1",
+    "prozess",
+    "gf"
+   ],
+   "quellen": [
+    [
+     "beitraege.md",
+     "Zeile 5",
+     "2026-05-04",
+     "Beitrag „Erst fragen, dann bauen“ behandelt Prozessanalyse und richtet sich an Geschäftsführungen."
+    ]
+   ]
+  },
+  "L2": {
+   "text": "Beitrag „Erst fragen, dann bauen“ beginnt mit einer Frage und ist ein Textbeitrag.",
+   "art": "Merkmal",
+   "begriffe": [
+    "b1",
+    "frage",
+    "text"
+   ],
+   "quellen": [
+    [
+     "beitraege.md",
+     "Zeile 7",
+     "2026-05-04",
+     "Beitrag „Erst fragen, dann bauen“ beginnt mit einer Frage und ist ein Textbeitrag."
+    ]
+   ]
+  },
+  "L3": {
+   "text": "Beitrag „Drei Fehler bei der Einführung“ behandelt Softwareeinführung und richtet sich an IT-Leitungen.",
+   "art": "Merkmal",
+   "begriffe": [
+    "b2",
+    "einfuehrung",
+    "it"
+   ],
+   "quellen": [
+    [
+     "beitraege.md",
+     "Zeile 9",
+     "2026-05-04",
+     "Beitrag „Drei Fehler bei der Einführung“ behandelt Softwareeinführung und richtet sich an IT-Leitungen."
+    ]
+   ]
+  },
+  "L4": {
+   "text": "Beitrag „Drei Fehler bei der Einführung“ beginnt mit einem eigenen Fehler und ist ein Dokumentbeitrag.",
+   "art": "Merkmal",
+   "begriffe": [
+    "b2",
+    "fehler",
+    "dok"
+   ],
+   "quellen": [
+    [
+     "beitraege.md",
+     "Zeile 11",
+     "2026-05-04",
+     "Beitrag „Drei Fehler bei der Einführung“ beginnt mit einem eigenen Fehler und ist ein Dokumentbeitrag."
+    ]
+   ]
+  },
+  "L5": {
+   "text": "Wer Abläufe vor der Softwareauswahl aufschreibt, spart spätere Anpassungen.",
+   "art": "These",
+   "begriffe": [
+    "prozess"
+   ],
+   "gilt_fuer": [
+    "prozess"
+   ],
+   "quellen": [
+    [
+     "beitraege.md",
+     "Zeile 13",
+     "2026-05-04",
+     "Wer Abläufe vor der Softwareauswahl aufschreibt, spart spätere Anpassungen."
+    ]
+   ]
+  },
+  "L6": {
+   "text": "Beitrag „Erst fragen, dann bauen“ hatte nach 14 Tagen 1.200 Aufrufe und 18 Kommentare.",
+   "art": "Messwert",
+   "begriffe": [
+    "b1"
+   ],
+   "gilt_fuer": [
+    "b1"
+   ],
+   "quellen": [
+    [
+     "beitraege.md",
+     "Zeile 15",
+     "2026-05-04",
+     "Beitrag „Erst fragen, dann bauen“ hatte nach 14 Tagen 1.200 Aufrufe und 18 Kommentare."
+    ]
+   ]
+  },
+  "L7": {
+   "text": "Beitrag „Drei Fehler bei der Einführung“ hatte nach 14 Tagen 2.100 Aufrufe und 9 Kommentare.",
+   "art": "Messwert",
+   "begriffe": [
+    "b2"
+   ],
+   "gilt_fuer": [
+    "b2"
+   ],
+   "quellen": [
+    [
+     "beitraege.md",
+     "Zeile 17",
+     "2026-05-04",
+     "Beitrag „Drei Fehler bei der Einführung“ hatte nach 14 Tagen 2.100 Aufrufe und 9 Kommentare."
+    ]
+   ]
+  }
+ },
+ "beziehungen": [
+  [
+   "b1",
+   "hatThema",
+   "prozess",
+   [
+    "L1"
+   ]
+  ],
+  [
+   "b1",
+   "richtetSichAn",
+   "gf",
+   [
+    "L1"
+   ]
+  ],
+  [
+   "b1",
+   "hatEinstieg",
+   "frage",
+   [
+    "L2"
+   ]
+  ],
+  [
+   "b1",
+   "hatFormat",
+   "text",
+   [
+    "L2"
+   ]
+  ],
+  [
+   "b2",
+   "hatThema",
+   "einfuehrung",
+   [
+    "L3"
+   ]
+  ],
+  [
+   "b2",
+   "richtetSichAn",
+   "it",
+   [
+    "L3"
+   ]
+  ],
+  [
+   "b2",
+   "hatEinstieg",
+   "fehler",
+   [
+    "L4"
+   ]
+  ],
+  [
+   "b2",
+   "hatFormat",
+   "dok",
+   [
+    "L4"
+   ]
+  ]
+ ],
+ "gegensaetze": []
+}

@@ -1,0 +1,12 @@
+# Große Bestände
+
+1. **Aussagen zuerst.** Lange Texte erst zu eigenständigen Aussagen mit Fundstelle verdichten. Verdichten verliert Genauigkeit: eine Stichprobe gegen die Originale prüfen und die Quote nennen. Das wörtliche Zitat gleich miterfassen; nachträglich ist es teuer.
+2. **Extraktionsaufträge** selbst als JSONL schreiben, etwa 25 Aussagen je Zeile, mit Schema, Klassendefinitionen, Gegenbeispielen und `schluessel` = Aussage-IDs. Format je ID: wörtliches Zitat, im Umfang ja/nein, Art, Phase, Begriffe mit Klasse, Beziehungen als Namenstripel. Antworten inhaltlich prüfen: erlaubte Klassenpaare, beide Enden in der Begriffsliste. Was in keine Beziehung passt, als Vorschlag sammeln statt verwerfen.
+3. **Probe** mit `--probe 3`, Ergebnis lesen, Auftrag nachschärfen. Achte auf ausgelassene wichtige Begriffe und auf Beziehungen aus Einzelbeispielen.
+4. **Zusammenführen**: nach normalisierter Schreibweise, dann Kandidatenpaare über Ähnlichkeit (lokale Einbettung, falls vorhanden), dann Modellurteil. Definition, Klasse und Aussagen mitgeben, nicht nur Namen. Nur von beiden Seiten bestätigte Paare übernehmen, unklare in eine Liste und selbst entscheiden. Bei uneiniger Klasse die Klassendefinition anlegen, nicht nur Stimmen zählen. Übernehmen mit `zusammenlegen`, damit es protokolliert ist.
+5. **Weniger ist nützlicher.** Im Vergleich zweier Fassungen aus demselben Material sah ein unbeteiligtes Modell bei rund 500 gefilterten Begriffen 91 von 100 Beziehungen als belegt an, bei rund 5.100 ungefilterten 66 von 100. Die große Fassung hatte sich selbst mit 97 bewertet. **Schwelle** für seltene Begriffe festlegen, zum Beispiel 2 Aussagen aus 3 Quellen, und die Zahl der weggelassenen nennen. Für zentrale Klassen niedriger ansetzen, sonst fehlen wichtige Einträge.
+6. **Geltung und Gegensätze**: Je Aussage fragen, für welche ihrer Begriffe sie gilt (`gilt_fuer`) und ob Zahlen und Fachlogik stimmen (`hinweis`). Gegensätze nur innerhalb desselben Begriffs suchen und jeden Fund mit `auftraege … gegensaetze` ein zweites Mal prüfen. In einem größeren Testlauf hielten etwa 4 von 10 Vorschlägen nicht stand.
+7. **Abnahme** wie in SKILL.md mit `--abnahme` und einem dritten Modell.
+8. **Zwischenstände** je Stufe speichern. `modelle.py` speichert je Auftrag und Modell nach Inhalt, ein Neustart rechnet nur Geändertes.
+
+Parallelität an Anbietergrenzen anpassen (`--parallel`). Kosten nach der Probe hochrechnen und bei großen Läufen vorab nennen.

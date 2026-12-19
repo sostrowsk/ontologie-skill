@@ -1,0 +1,130 @@
+{
+ "titel": "Vertriebswissen",
+ "beschreibung": "Startbeispiel mit erfundenen Regeln. Beschreibt Begriffe und Regeln, keine Kundendatensätze.",
+ "namensraum": "urn:beispiel-crm:",
+ "version": "0.1.0",
+ "sprache": "de",
+ "rechte": "Nur für den eigenen Gebrauch",
+ "quellenpfad": ".",
+ "klassen": {
+  "Objekt": "Art von Datensatz im CRM, etwa Kontakt oder Deal. Nie ein einzelner Datensatz.",
+  "Status": "Stand, den ein Objekt im Ablauf erreicht.",
+  "Merkmal": "Angabe, die an einem Objekt gepflegt wird.",
+  "Rolle": "Aufgabe oder Team, das etwas verantwortet. Keine Person."
+ },
+ "beziehungen": {
+  "giltFuerObjekt": {
+   "label": "gilt für",
+   "umgekehrt": "hat Status",
+   "beschreibung": "Status, den dieses Objekt annehmen kann",
+   "von": [
+    "Status"
+   ],
+   "nach": [
+    "Objekt"
+   ]
+  },
+  "erfordert": {
+   "label": "erfordert",
+   "umgekehrt": "ist Bedingung für",
+   "beschreibung": "Angabe, die vorliegen muss, bevor der Status gesetzt wird",
+   "von": [
+    "Status"
+   ],
+   "nach": [
+    "Merkmal"
+   ]
+  },
+  "uebergibt": {
+   "label": "übergibt",
+   "umgekehrt": "wird übergeben von",
+   "beschreibung": "Rolle, die Objekte in diesem Status weiterreicht",
+   "von": [
+    "Rolle"
+   ],
+   "nach": [
+    "Status"
+   ]
+  }
+ },
+ "arten": [
+  "Definition",
+  "Regel"
+ ],
+ "phasen": [],
+ "vergleichsklasse": "Status",
+ "prueffragen": {
+  "CQ01": [
+   "Nachschlagen: Was muss vorliegen, bevor ein Deal in die Phase Angebot darf?",
+   "SELECT ?m WHERE { ?x skos:prefLabel \"Angebot\"@de ; :erfordert/skos:prefLabel ?m }",
+   {
+    "erwartet": [
+     [
+      "Entscheider"
+     ],
+     [
+      "Zieltermin"
+     ]
+    ],
+    "genau": true
+   }
+  ],
+  "CQ02": [
+   "Vergleich: Worin unterscheiden sich die beiden Qualifizierungen?",
+   "SELECT ?name ?def WHERE { ?x a :Status ; skos:prefLabel ?name ; skos:definition ?def FILTER(CONTAINS(LCASE(STR(?name)),\"qualifiziert\")) }",
+   {
+    "erwartet": [
+     [
+      "Marketing-qualifiziert",
+      "Ein Kontakt ist marketing-qualifiziert, wenn er ein Erstgespräch angefragt hat."
+     ],
+     [
+      "Vertriebsqualifiziert",
+      "Ein Kontakt ist vertriebsqualifiziert, wenn der Vertrieb Bedarf und Budget bestätigt hat."
+     ]
+    ],
+    "genau": true
+   }
+  ],
+  "CQ03": [
+   "KI: Welche Regel wurde durch welche neuere ersetzt?",
+   "SELECT ?neu ?alt WHERE { ?a :aktualisiert ?b . ?a :text ?neu . ?b :text ?alt }",
+   {
+    "erwartet": [
+     [
+      "Ein Deal darf nur in die Phase Angebot, wenn ein Entscheider bekannt und ein Zieltermin eingetragen ist.",
+      "Ein Deal darf nur in die Phase Angebot, wenn ein Entscheider bekannt ist."
+     ]
+    ],
+    "genau": true
+   }
+  ],
+  "CQ04": [
+   "Gegenprobe: Gibt es einen Status ohne Objekt?",
+   "SELECT ?x WHERE { ?x a :Status FILTER NOT EXISTS { ?x :giltFuerObjekt ?o } }",
+   "leer"
+  ]
+ },
+ "gegensaetze_geprueft": "Alle acht Aussagen miteinander verglichen: eine spätere Änderung gefunden.",
+ "zitate_pflicht": true,
+ "suchtest": [
+  [
+   "Wann ist ein Kontakt vertriebsqualifiziert?",
+   [
+    "R5"
+   ]
+  ],
+  [
+   "Was braucht die Phase Angebot?",
+   [
+    "N1"
+   ]
+  ],
+  [
+   "Was ist eine Firma?",
+   [
+    "R2"
+   ]
+  ]
+ ]
+}

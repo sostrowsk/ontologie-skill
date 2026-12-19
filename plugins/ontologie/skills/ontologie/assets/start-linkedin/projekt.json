@@ -1,0 +1,139 @@
+{
+ "titel": "Redaktionswissen",
+ "beschreibung": "Startbeispiel mit erfundenen Beiträgen und Zahlen.",
+ "namensraum": "urn:beispiel-linkedin:",
+ "version": "0.1.0",
+ "sprache": "de",
+ "rechte": "Nur für den eigenen Gebrauch",
+ "quellenpfad": ".",
+ "klassen": {
+  "Beitrag": "Einzelner veröffentlichter Beitrag.",
+  "Thema": "Fachlicher Gegenstand, über den geschrieben wird. Keine These und kein Format.",
+  "Einstieg": "Muster der ersten Zeilen.",
+  "Format": "Technische Form des Beitrags.",
+  "Zielgruppe": "Berufliche Gruppe, die erreicht werden soll. Keine einzelne Person."
+ },
+ "beziehungen": {
+  "hatThema": {
+   "label": "hat Thema",
+   "umgekehrt": "kommt vor in",
+   "beschreibung": "Thema, das der Beitrag ausdrücklich behandelt",
+   "von": [
+    "Beitrag"
+   ],
+   "nach": [
+    "Thema"
+   ]
+  },
+  "hatEinstieg": {
+   "label": "beginnt mit",
+   "umgekehrt": "eröffnet",
+   "beschreibung": "Muster der ersten Zeilen",
+   "von": [
+    "Beitrag"
+   ],
+   "nach": [
+    "Einstieg"
+   ]
+  },
+  "hatFormat": {
+   "label": "hat Format",
+   "umgekehrt": "Format von",
+   "beschreibung": "technische Form des Beitrags",
+   "von": [
+    "Beitrag"
+   ],
+   "nach": [
+    "Format"
+   ]
+  },
+  "richtetSichAn": {
+   "label": "richtet sich an",
+   "umgekehrt": "Zielgruppe von",
+   "beschreibung": "ausdrücklich angesprochene Gruppe",
+   "von": [
+    "Beitrag"
+   ],
+   "nach": [
+    "Zielgruppe"
+   ]
+  }
+ },
+ "arten": [
+  "These",
+  "Merkmal",
+  "Messwert"
+ ],
+ "phasen": [],
+ "vergleichsklasse": "Beitrag",
+ "prueffragen": {
+  "CQ01": [
+   "Nachschlagen: Welche Beiträge gibt es zu welchem Thema?",
+   "SELECT ?b ?t WHERE { ?x :hatThema ?y ; skos:prefLabel ?b . ?y skos:prefLabel ?t }",
+   {
+    "erwartet": [
+     [
+      "Erst fragen, dann bauen",
+      "Prozessanalyse"
+     ],
+     [
+      "Drei Fehler bei der Einführung",
+      "Softwareeinführung"
+     ]
+    ],
+    "genau": true
+   }
+  ],
+  "CQ02": [
+   "Vergleich: Welcher Einstieg hatte welche Messwerte?",
+   "SELECT ?e ?text WHERE { ?x :hatEinstieg/skos:prefLabel ?e . ?a :giltFuer ?x ; :art \"Messwert\" ; :text ?text }",
+   {
+    "erwartet": [
+     [
+      "Frage",
+      "Beitrag „Erst fragen, dann bauen“ hatte nach 14 Tagen 1.200 Aufrufe und 18 Kommentare."
+     ],
+     [
+      "Eigener Fehler",
+      "Beitrag „Drei Fehler bei der Einführung“ hatte nach 14 Tagen 2.100 Aufrufe und 9 Kommentare."
+     ]
+    ],
+    "genau": true
+   }
+  ],
+  "CQ03": [
+   "KI: Welche belegte These gibt es zur Prozessanalyse?",
+   "SELECT ?text ?datei WHERE { ?x skos:prefLabel \"Prozessanalyse\"@de . ?a :behandelt ?x ; :art \"These\" ; :text ?text ; :belegtDurch/:inQuelle/:datei ?datei }",
+   {
+    "erwartet": [
+     [
+      "Wer Abläufe vor der Softwareauswahl aufschreibt, spart spätere Anpassungen.",
+      "beitraege.md"
+     ]
+    ],
+    "genau": true
+   }
+  ],
+  "CQ04": [
+   "Gegenprobe: Gibt es einen Beitrag ohne Thema?",
+   "SELECT ?x WHERE { ?x a :Beitrag FILTER NOT EXISTS { ?x :hatThema ?z } }",
+   "leer"
+  ]
+ },
+ "gegensaetze_geprueft": "Alle sieben Aussagen miteinander verglichen: keine Widersprüche gefunden.",
+ "zitate_pflicht": true,
+ "suchtest": [
+  [
+   "Wie viele Aufrufe hatte der Beitrag zu den drei Fehlern?",
+   [
+    "L7"
+   ]
+  ],
+  [
+   "Warum Abläufe vor der Softwareauswahl aufschreiben?",
+   [
+    "L5"
+   ]
+  ]
+ ]
+}

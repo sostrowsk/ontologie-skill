@@ -1,0 +1,231 @@
+{
+ "titel": "Photovoltaik: Komponenten und Kennzahlen",
+ "beschreibung": "Nachschlagewerk und Komponentenvergleich aus zwei Notizdateien (Solarberatung 12.03.2026, Webinar 08.09.2026).",
+ "namensraum": "urn:photovoltaik-notizen:",
+ "version": "1.0.0",
+ "sprache": "de",
+ "rechte": "Nur für den eigenen Gebrauch",
+ "quellenpfad": "../../pv",
+ "klassen": {
+  "Komponente": "Gerät, Bauteil oder technisches Gesamtsystem rund um die Photovoltaik. Keine Messgröße und keine Dachgegebenheit.",
+  "Groesse": "Messbare oder berechenbare Größe: Energiemenge, Leistung, Speicherkapazität, Verhältniszahl oder Geldbetrag.",
+  "Bedingung": "Gegebenheit an Dach, Standort oder Modul, die die Stromerzeugung beeinflusst, etwa Ausrichtung oder Schatten.",
+  "Stromart": "Physikalische Form des elektrischen Stroms, also Gleich- oder Wechselstrom."
+ },
+ "beziehungen": {
+  "bestehtAus": {
+   "label": "besteht aus",
+   "umgekehrt": "ist Teil von",
+   "beschreibung": "das Gesamtsystem enthält das Bauteil",
+   "von": [
+    "Komponente"
+   ],
+   "nach": [
+    "Komponente"
+   ]
+  },
+  "wandeltUm": {
+   "label": "wandelt um",
+   "umgekehrt": "wird umgewandelt von",
+   "beschreibung": "die Komponente nimmt diese Stromart auf und wandelt sie in eine andere um",
+   "von": [
+    "Komponente"
+   ],
+   "nach": [
+    "Stromart"
+   ]
+  },
+  "gibtAb": {
+   "label": "gibt ab",
+   "umgekehrt": "wird abgegeben von",
+   "beschreibung": "die Komponente liefert diese Stromart als Ergebnis ihrer Umwandlung",
+   "von": [
+    "Komponente"
+   ],
+   "nach": [
+    "Stromart"
+   ]
+  },
+  "laedt": {
+   "label": "lädt",
+   "umgekehrt": "wird geladen von",
+   "beschreibung": "die Komponente kann den Speicher mit Strom laden",
+   "von": [
+    "Komponente"
+   ],
+   "nach": [
+    "Komponente"
+   ]
+  },
+  "sitztAn": {
+   "label": "sitzt direkt an",
+   "umgekehrt": "trägt",
+   "beschreibung": "die Komponente ist unmittelbar an der anderen montiert",
+   "von": [
+    "Komponente"
+   ],
+   "nach": [
+    "Komponente"
+   ]
+  },
+  "mindertVerlusteDurch": {
+   "label": "mindert Verluste durch",
+   "umgekehrt": "Verluste gemindert durch",
+   "beschreibung": "die Komponente verringert Ertragsverluste, die durch die Bedingung entstehen",
+   "von": [
+    "Komponente"
+   ],
+   "nach": [
+    "Bedingung"
+   ]
+  },
+  "teurerAls": {
+   "label": "kostet mehr als",
+   "umgekehrt": "kostet weniger als",
+   "beschreibung": "die Komponente kostet im Allgemeinen mehr als die andere",
+   "von": [
+    "Komponente"
+   ],
+   "nach": [
+    "Komponente"
+   ]
+  },
+  "erhoeht": {
+   "label": "erhöht",
+   "umgekehrt": "wird erhöht durch",
+   "beschreibung": "das Erste lässt die Größe steigen",
+   "von": [
+    "Komponente",
+    "Bedingung"
+   ],
+   "nach": [
+    "Groesse"
+   ]
+  },
+  "senkt": {
+   "label": "senkt",
+   "umgekehrt": "wird gesenkt durch",
+   "beschreibung": "das Erste lässt die Größe sinken",
+   "von": [
+    "Bedingung",
+    "Groesse"
+   ],
+   "nach": [
+    "Groesse"
+   ]
+  },
+  "haengtAbVon": {
+   "label": "hängt ab von",
+   "umgekehrt": "beeinflusst",
+   "beschreibung": "der Wert der Größe wird von der Bedingung oder anderen Größe mitbestimmt",
+   "von": [
+    "Groesse"
+   ],
+   "nach": [
+    "Bedingung",
+    "Groesse"
+   ]
+  },
+  "bemessenNach": {
+   "label": "wird bemessen nach",
+   "umgekehrt": "ist Maßstab für",
+   "beschreibung": "nach aktueller Empfehlung wird die Größe bei der Planung an der anderen ausgerichtet",
+   "von": [
+    "Groesse"
+   ],
+   "nach": [
+    "Groesse"
+   ]
+  },
+  "berechnetAus": {
+   "label": "wird berechnet aus",
+   "umgekehrt": "geht ein in",
+   "beschreibung": "die andere Größe steht in der Formel oder Einheit der Kennzahl",
+   "von": [
+    "Groesse"
+   ],
+   "nach": [
+    "Groesse"
+   ]
+  },
+  "ertragreicherAls": {
+   "label": "bringt mehr Jahresertrag als",
+   "umgekehrt": "bringt weniger Jahresertrag als",
+   "beschreibung": "die Bedingung führt zu höherem Jahresertrag als die andere",
+   "von": [
+    "Bedingung"
+   ],
+   "nach": [
+    "Bedingung"
+   ]
+  },
+  "nichtVerwechselnMit": {
+   "label": "nicht verwechseln mit",
+   "umgekehrt": "nicht verwechseln mit",
+   "beschreibung": "zwei verschiedene Größen, die laut Quelle oft verwechselt werden",
+   "von": [
+    "Groesse"
+   ],
+   "nach": [
+    "Groesse"
+   ],
+   "symmetrisch": true,
+   "gleiche_klasse": true
+  }
+ },
+ "arten": [
+  "Definition",
+  "Regel",
+  "Empfehlung",
+  "Hinweis",
+  "Beispiel"
+ ],
+ "phasen": [],
+ "vergleichsklasse": "Komponente",
+ "prueffragen": {
+  "CQ01": [
+   "Aus welchen Komponenten besteht eine PV-Anlage?",
+   "SELECT ?beziehung ?von ?nach ?text ?datei ?stelle WHERE { VALUES ?beziehung { \"bestehtAus\" } ?z a :Beziehungsbeleg ; :beziehung ?beziehung ; :subjekt/skos:prefLabel ?von ; :objekt/skos:prefLabel ?nach ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei } ORDER BY ?beziehung ?von ?nach"
+  ],
+  "CQ02": [
+   "Welche Wechselrichterarten gibt es, und was ist jeweils belegt?",
+   "SELECT ?art ?definition ?text WHERE { ?x skos:broader/skos:prefLabel \"Wechselrichter\"@de ; skos:prefLabel ?art ; skos:definition ?definition . ?a :behandelt ?x ; :text ?text } ORDER BY ?art"
+  ],
+  "CQ03": [
+   "Worin unterscheiden sich Komponenten bei Montageort, Kosten und Speicherladung?",
+   "SELECT ?beziehung ?von ?nach ?text ?datei ?stelle WHERE { VALUES ?beziehung { \"sitztAn\" \"teurerAls\" \"laedt\" } ?z a :Beziehungsbeleg ; :beziehung ?beziehung ; :subjekt/skos:prefLabel ?von ; :objekt/skos:prefLabel ?nach ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei } ORDER BY ?beziehung ?von ?nach"
+  ],
+  "CQ04": [
+   "Welche Komponenten helfen gegen Ertragsverluste durch Schatten?",
+   "SELECT ?beziehung ?von ?nach ?text ?datei ?stelle WHERE { VALUES ?beziehung { \"mindertVerlusteDurch\" } ?z a :Beziehungsbeleg ; :beziehung ?beziehung ; :subjekt/skos:prefLabel ?von ; :objekt/skos:prefLabel ?nach ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei } ORDER BY ?beziehung ?von ?nach"
+  ],
+  "CQ05": [
+   "Was erhöht Eigenverbrauch, Eigenverbrauchsquote oder Autarkiegrad?",
+   "SELECT ?beziehung ?von ?nach ?text ?datei ?stelle WHERE { VALUES ?beziehung { \"erhoeht\" } ?z a :Beziehungsbeleg ; :beziehung ?beziehung ; :subjekt/skos:prefLabel ?von ; :objekt/skos:prefLabel ?nach ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei } ORDER BY ?beziehung ?von ?nach"
+  ],
+  "CQ06": [
+   "Wie werden Eigenverbrauchsquote, Autarkiegrad und spezifischer Ertrag berechnet?",
+   "SELECT ?beziehung ?von ?nach ?text ?datei ?stelle WHERE { VALUES ?beziehung { \"berechnetAus\" } ?z a :Beziehungsbeleg ; :beziehung ?beziehung ; :subjekt/skos:prefLabel ?von ; :objekt/skos:prefLabel ?nach ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei } ORDER BY ?beziehung ?von ?nach"
+  ],
+  "CQ07": [
+   "Welche Größen werden leicht verwechselt?",
+   "SELECT ?beziehung ?von ?nach ?text ?datei ?stelle WHERE { VALUES ?beziehung { \"nichtVerwechselnMit\" } ?z a :Beziehungsbeleg ; :beziehung ?beziehung ; :subjekt/skos:prefLabel ?von ; :objekt/skos:prefLabel ?nach ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei } ORDER BY ?beziehung ?von ?nach"
+  ],
+  "CQ08": [
+   "Wovon hängt der Ertrag ab, und was senkt ihn oder die Leistung?",
+   "SELECT ?beziehung ?von ?nach ?text ?datei ?stelle WHERE { VALUES ?beziehung { \"haengtAbVon\" \"senkt\" } ?z a :Beziehungsbeleg ; :beziehung ?beziehung ; :subjekt/skos:prefLabel ?von ; :objekt/skos:prefLabel ?nach ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei } ORDER BY ?beziehung ?von ?nach"
+  ],
+  "CQ09": [
+   "Welche Dachausrichtung bringt mehr Jahresertrag?",
+   "SELECT ?beziehung ?von ?nach ?text ?datei ?stelle WHERE { VALUES ?beziehung { \"ertragreicherAls\" } ?z a :Beziehungsbeleg ; :beziehung ?beziehung ; :subjekt/skos:prefLabel ?von ; :objekt/skos:prefLabel ?nach ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei } ORDER BY ?beziehung ?von ?nach"
+  ],
+  "CQ10": [
+   "Wie groß soll der Speicher sein, und welche ältere Empfehlung ist überholt?",
+   "SELECT ?neu ?datum_neu ?alt ?datum_alt WHERE { ?x :aktualisiert ?y . ?x :text ?neu ; :belegtDurch/:inQuelle/:datum ?datum_neu . ?y :text ?alt ; :belegtDurch/:inQuelle/:datum ?datum_alt }"
+  ],
+  "CQ11": [
+   "Was sagen die Quellen zu Kosten, Vergütung und Wirtschaftlichkeit?",
+   "SELECT DISTINCT ?text ?datei ?stelle WHERE { ?x skos:prefLabel ?n . FILTER(STR(?n) IN (\"Einspeisevergütung\",\"Stromspeicher\",\"Modulwechselrichter\")) ?a :behandelt ?x ; :text ?text ; :belegtDurch ?f . ?f :stelle ?stelle ; :inQuelle/:datei ?datei . FILTER(REGEX(?text, \"vergütung|finanziell|kosten\", \"i\")) }"
+  ]
+ }
+}

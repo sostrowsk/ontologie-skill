@@ -1,0 +1,100 @@
+{
+ "begriffe": {
+  "espresso": {
+   "name": "Espresso",
+   "klasse": "Getraenk",
+   "definition": "Espresso ist ein konzentriertes Kaffeegetränk, das unter hohem Druck entsteht.",
+   "andere": [],
+   "en": "espresso",
+   "ober": null,
+   "belege": [
+    "A1"
+   ]
+  },
+  "druckbruehung": {
+   "name": "Druckbrühung",
+   "klasse": "Methode",
+   "definition": "Druckbrühung presst heißes Wasser durch fein gemahlenes Kaffeepulver.",
+   "andere": [
+    "Espressozubereitung"
+   ],
+   "ober": null,
+   "belege": [
+    "A1"
+   ],
+   "abgrenzung": "Beim Filtern läuft das Wasser nur durch sein Gewicht, ohne Druck."
+  },
+  "mahlgrad": {
+   "name": "Mahlgrad",
+   "klasse": "Groesse",
+   "definition": "Der Mahlgrad gibt an, wie fein die Bohnen gemahlen sind.",
+   "andere": [],
+   "ober": null,
+   "belege": []
+  }
+ },
+ "aussagen": {
+  "A1": {
+   "text": "Espresso entsteht, indem heißes Wasser mit Druck durch feines Pulver gepresst wird.",
+   "art": "Definition",
+   "begriffe": [
+    "espresso",
+    "druckbruehung"
+   ],
+   "quellen": [
+    [
+     "beispielquelle.md",
+     "Zeile 3",
+     "2026-01-15",
+     "Espresso entsteht, indem heißes Wasser mit Druck durch feines Pulver gepresst wird."
+    ]
+   ]
+  },
+  "A2": {
+   "text": "Bei der Druckbrühung bestimmt der Mahlgrad die Durchlaufzeit.",
+   "art": "Regel",
+   "begriffe": [
+    "druckbruehung",
+    "mahlgrad"
+   ],
+   "quellen": [
+    [
+     "beispielquelle.md",
+     "Zeile 5",
+     "2026-01-15",
+     "Bei der Druckbrühung bestimmt der Mahlgrad die Durchlaufzeit."
+    ]
+   ]
+  }
+ },
+ "beziehungen": [
+  [
+   "espresso",
+   "entstehtDurch",
+   "druckbruehung",
+   [
+    "A1"
+   ]
+  ],
+  [
+   "druckbruehung",
+   "haengtAbVon",
+   "mahlgrad",
+   [
+    "A2"
+   ]
+  ]
+ ],
+ "gegensaetze": [],
+ "lernfragen": [
+  {
+   "begriff": "mahlgrad",
+   "ziel": "Wirkung des Mahlgrads erklären",
+   "frage": "Der Espresso läuft zu schnell durch. Welche Einstellung prüfst du zuerst?",
+   "loesung": "Den Mahlgrad, denn er bestimmt bei der Druckbrühung die Durchlaufzeit.",
+   "belege": [
+    "A2"
+   ]
+  }
+ ]
+}

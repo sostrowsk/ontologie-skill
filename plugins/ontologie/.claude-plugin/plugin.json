@@ -1,0 +1,9 @@
+{
+  "name": "ontologie",
+  "version": "1.0.0",
+  "description": "Baut belegte, geprüfte Ontologien und Wissensgraphen aus Texten, mit Leitfäden für CRM, LinkedIn und neue Projekte",
+  "author": { "name": "Ontologie-Werkstatt" },
+  "license": "MIT",
+  "repository": "https://github.com/sostrowsk/ontologie-skill",
+  "keywords": ["ontologie", "ontology", "knowledge-graph", "skos", "owl", "shacl"]
+}

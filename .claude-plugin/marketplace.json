@@ -1,0 +1,12 @@
+{
+  "name": "ontologie-werkstatt",
+  "description": "Belegte und geprüfte Ontologien mit Claude Code bauen",
+  "owner": { "name": "Ontologie-Werkstatt" },
+  "plugins": [
+    {
+      "name": "ontologie",
+      "source": "./plugins/ontologie",
+      "description": "Baut belegte, geprüfte Ontologien und Wissensgraphen aus Texten, mit Leitfäden für CRM, LinkedIn und neue Projekte"
+    }
+  ]
+}

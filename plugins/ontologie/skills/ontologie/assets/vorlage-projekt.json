@@ -1,0 +1,99 @@
+{
+ "titel": "Kaffeezubereitung",
+ "beschreibung": "Beispiel-Ontologie. Durch das eigene Fachgebiet ersetzen.",
+ "namensraum": "urn:beispiel-kaffee:",
+ "version": "0.1.0",
+ "sprache": "de",
+ "rechte": "Nur für den eigenen Gebrauch",
+ "quellenpfad": ".",
+ "klassen": {
+  "Getraenk": "Fertiges Kaffeegetränk.",
+  "Methode": "Art der Zubereitung.",
+  "Groesse": "Messbare Einstellung der Zubereitung."
+ },
+ "beziehungen": {
+  "entstehtDurch": {
+   "label": "entsteht durch",
+   "umgekehrt": "ergibt",
+   "beschreibung": "Methode, mit der das Getränk zubereitet wird",
+   "von": [
+    "Getraenk"
+   ],
+   "nach": [
+    "Methode"
+   ]
+  },
+  "haengtAbVon": {
+   "label": "hängt ab von",
+   "umgekehrt": "beeinflusst",
+   "beschreibung": "Einstellung, die das Ergebnis der Methode verändert",
+   "von": [
+    "Methode"
+   ],
+   "nach": [
+    "Groesse"
+   ],
+   "voraussetzung": true
+  }
+ },
+ "arten": [
+  "Definition",
+  "Regel",
+  "Beispiel"
+ ],
+ "phasen": [],
+ "vergleichsklasse": "Methode",
+ "prueffragen": {
+  "CQ01": [
+   "Nachschlagen: Mit welcher Methode entsteht welches Getränk?",
+   "SELECT ?getraenk ?methode WHERE { ?x :entstehtDurch ?y ; skos:prefLabel ?getraenk . ?y skos:prefLabel ?methode }",
+   {
+    "erwartet": [
+     [
+      "Espresso",
+      "Druckbrühung"
+     ]
+    ],
+    "genau": true
+   }
+  ],
+  "CQ02": [
+   "KI: Wovon hängt eine Methode ab, und wo steht das?",
+   "SELECT ?methode ?groesse ?quelle WHERE { ?z a :Beziehungsbeleg ; :beziehung \"haengtAbVon\" ; :subjekt/skos:prefLabel ?methode ; :objekt/skos:prefLabel ?groesse ; :gestuetztAuf ?a . ?a :text ?text ; :belegtDurch/:inQuelle/:datei ?quelle }",
+   {
+    "erwartet": [
+     [
+      "Druckbrühung",
+      "Mahlgrad",
+      "beispielquelle.md"
+     ]
+    ]
+   }
+  ],
+  "CQ03": [
+   "Lernen: Was muss man kennen, bevor man Druckbrühung versteht?",
+   "SELECT ?name WHERE { ?x skos:prefLabel \"Druckbrühung\"@de ; :haengtAbVon+/skos:prefLabel ?name }",
+   {
+    "erwartet": [
+     [
+      "Mahlgrad"
+     ]
+    ]
+   }
+  ],
+  "CQ04": [
+   "Gegenprobe: Gibt es ein Getränk ohne Methode?",
+   "SELECT ?x WHERE { ?x a :Getraenk FILTER NOT EXISTS { ?x :entstehtDurch ?y } }",
+   "leer"
+  ]
+ },
+ "zitate_pflicht": true,
+ "suchtest": [
+  [
+   "Was bestimmt die Durchlaufzeit?",
+   [
+    "A2"
+   ]
+  ]
+ ]
+}
