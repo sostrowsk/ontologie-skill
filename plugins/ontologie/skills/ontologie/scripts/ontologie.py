@@ -301,15 +301,48 @@ def index(O, P, D, originale=False):
             if puffer and (z is None or sum(map(len, puffer)) > 900): db.execute('INSERT INTO t VALUES (?,?,?,?,?)', ('o', d, f'Zeile {z0} bis {z0 + len(puffer) - 1}', '', ''.join(puffer))); z0 += len(puffer); puffer = []
     return db
 FUELL = set('der die das den dem des ein eine einer eines einem einen und oder aber wie was wer wo wann warum welche welcher welches welchen ist sind war wird werden kann man ich du es er sie wir für mit von vom zu zum zur im in am an auf aus bei nach über unter als auch nicht mein meine gibt hat haben soll sollte the a an of to in is are what how which'.split())
+BEUGUNG = {'', 's', 'e', 'n', 'en', 'es', 'er', 'em'}
+stamm = lambda x: re.sub(r'(?<=\w{4})(en|er|es|em|e|n|s|t)$', '', x)
+def erkannt(B, frage):
+    """Begriffe, deren Name in der Frage steht, längste zuerst, mit den Nummern der Frageworte. Namen bis vier Zeichen nur als ganzes Wort oder gebeugt, längere auch am Anfang oder Ende einer Zusammensetzung; in längeren Treffern enthaltene zählen nicht."""
+    fn, rand, wo, vor, k, M, R = '', {0}, [], False, -1, [], {}
+    for c in frage.casefold() + ' ':
+        wort = bool(re.match(r'\w', c)); k += wort and not vor
+        if not (wort and vor): rand.add(len(fn))
+        if norm(c): fn += c; wo.append(k)
+        vor = wort
+    for i, b in B.items():
+        for x in {norm(x) for x in [b['name'], *b.get('andere', [])]}:
+            j = fn.find(x) if len(x) > 2 else -1
+            while j >= 0:
+                e = j + len(x); vorn, hinten = j in rand, any(e + m in rand and fn[e:e + m] in BEUGUNG for m in range(3))
+                if vorn and hinten or len(x) > 4 and (vorn or hinten): M.append((j, e, i))
+                j = fn.find(x, j + 1)
+    for j, e, i in sorted(M, key=lambda m: (m[0] - m[1], m[2])):
+        if not any(a <= j and e <= z and z - a > e - j for a, z, _ in M): R.setdefault(i, set()).update(wo[j:e])
+    return R
 def suche(db, P, D, frage, n, bestaetigt=False):
-    """Wortsuche für Begriffe und Originale; Aussagen über Dreierfolgen, weil deutsche Zusammensetzungen und Beugungen sonst durchfallen."""
-    B, A = D['begriffe'], D['aussagen']; w = [x for x in re.findall(r'\w+', frage.lower()) if x not in FUELL and (len(x) > 1 or x.isdigit())]; fn = norm(frage); erw = []
-    treffer = [i for i, b in B.items() if any(len(norm(x)) > 2 and norm(x) in fn for x in [b['name'], *b.get('andere', [])])]
-    for i in treffer: erw += [x for x in [B[i]['name'], *B[i].get('andere', [])]]
+    """Wortsuche für Begriffe und Originale. Aussagen über drei verbundene Ranglisten: Abdeckung der Frageworte nach Seltenheit, Dreierfolgen (deutsche Zusammensetzungen und Beugungen), Zuordnung zu erkannten Begriffen."""
+    B, A = D['begriffe'], D['aussagen']; wf = re.findall(r'\w+', frage.lower()); w = list(dict.fromkeys(x for x in wf if x not in FUELL and (len(x) > 1 or x.isdigit()))); erk = erkannt(B, frage); treffer = list(erk); erw = [x for i in treffer for x in [B[i]['name'], *B[i].get('andere', [])]]
     q = ' OR '.join([f'"{x}"' + ('*' if len(x) > 3 else '') for x in w] + ['"' + x.replace('"', '') + '"' for x in erw]); hol = lambda art, m: db.execute("SELECT id, stelle, text FROM t WHERE t MATCH ? AND art = ? ORDER BY bm25(t, 0, 0, 0, 3.0, 1.0), id, stelle LIMIT ?", (q, art, m)).fetchall() if q else []
-    dr = list(dict.fromkeys(x[j:j + 3] for x in [*w, *(y.lower() for e in erw for y in re.findall(r'\w+', e))] for j in range(len(x) - 2))); ids = [x[0] for x in db.execute('SELECT id FROM g WHERE g MATCH ? ORDER BY bm25(g), id', (' OR '.join(f'"{x}"' for x in dr),))] if dr else []
-    if not dr: ids = [x[0] for x in hol('a', 10 ** 6)]
-    teile = [x[j:j + 5] if len(x) > 6 else x[:4] for x in [*w, *(y.lower() for e in erw for y in re.findall(r'\w+', e) if len(y) > 2)] for j in range(max(1, len(x) - 4) if len(x) > 6 else 1)]; text = dict(db.execute('SELECT id, text FROM g')); ids = [a for a in ids if any(x in text[a] for x in teile)]
+    text = dict(db.execute('SELECT id, text FROM g')); selten = lambda s: math.log(1 + len(text) / (1 + len(s))); zu = {i: set() for i in treffer}; abd, drei, beg = collections.Counter(), {}, collections.Counter()
+    for a in text:
+        for b in A[a]['begriffe']: b in zu and zu[b].add(a)
+    for b, s in zu.items():
+        for a in s: beg[a] += selten(s) * (1 if b in A[a].get('gilt_fuer', A[a]['begriffe']) else .5)
+    for x in w:  # Ein Wort gilt auch als abgedeckt, wenn die Aussage dem Begriff zugeordnet ist, den es benennt
+        y = stamm(x); s = {r[0] for r in db.execute("SELECT id FROM t WHERE t MATCH ? AND art = 'a'", (f'"{x}"' + (f' OR "{y}"*' if len(x) > 3 else ''),))}
+        if len(y) > 4: s |= {r[0] for r in db.execute('SELECT id FROM g WHERE g MATCH ?', (f'"{y}"',))}
+        for b, k in erk.items():
+            if any(wf[j] == x for j in k if 0 <= j < len(wf)): s |= zu[b]
+        for a in s: abd[a] += selten(s)
+    dr = list(dict.fromkeys(x[j:j + 3] for x in w for j in range(len(x) - 2))); teile = [x[j:j + 5] if len(x) > 6 else x[:4] for x in w for j in range(max(1, len(x) - 4) if len(x) > 6 else 1)]
+    if dr: drei = {a: p for a, p in db.execute('SELECT id, -bm25(g) FROM g WHERE g MATCH ?', (' OR '.join(f'"{x}"' for x in dr),)) if any(x in text[a] for x in teile)}
+    ges = collections.Counter()
+    for L, gew in ((abd, 1), (drei, .5), (beg, .25)):
+        h = max(L.values(), default=1)
+        for a, p in L.items(): ges[a] += gew * p / h
+    ids = sorted(ges, key=lambda a: (-ges[a], a))
     if bestaetigt: ids = [a for a in ids if status(D, a) == 'bestätigt']
     ok = lambda q: not bestaetigt or bool(q) and all(nutzbar(A[a]) and status(D, a) == 'bestätigt' for a in q); bg = list(dict.fromkeys(treffer + [x[0] for x in hol('b', 5)]))[:5]; nm = lambda i: B[i]['name']
     return {'frage': frage, 'aussagen': [{'id': a, 'text': A[a]['text'], 'status': status(D, a), **konflikt(D, a), 'hinweis': A[a].get('hinweis'), 'gilt_fuer': [nm(b) for b in A[a].get('gilt_fuer', A[a]['begriffe'])], 'quellen': A[a]['quellen']} for a in ids[:n]],

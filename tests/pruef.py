@@ -152,6 +152,14 @@ def start(n):
     def f():
         o=W+'s-'+n; shutil.copytree(SK+'assets/start-'+n,o); t=run('bauen',o).stdout; z=[x for x in t.splitlines() if x.startswith('FEHLER')]; return 'Startbeispiel '+n,len(z)==1 and 'Stichprobe' in z[0] and 'ok     Suche' in t,t[-1500:]
     return f
+def grenzen():
+    sys.path.insert(0,SK+'scripts'); import ontologie as m; B={'eis':{'name':'Eis'},'tee':{'name':'Tee'},'kanne':{'name':'Kanne'},'kk':{'name':'Kaffeekanne'}}; f=lambda x:list(m.erkannt(B,x)); R=[f('Wie die Istwerte der Reise'),f('Tees und Eis-Sorten'),f('Teekannen'),f('Kaffeekanne')]
+    return 'Begriffe an Wortgrenzen',R==[[],['eis','tee'],['kanne'],['kk']],str(R)
+def rang():
+    def f(D,i,t,b): D['aussagen'][i]={**D['aussagen']['A2'],'text':t,'begriffe':[b],'gilt_fuer':[b]}
+    o=W+'ra'; run('neu',o); D=L(o+'/daten.json'); D['begriffe']['espresso']['andere']=['Kleiner Schwarzer','Caffè normale','Kurzer aus der Maschine']; [f(D,f'V{i}',f'Kleiner Schwarzer, Caffè normale oder Kurzer aus der Maschine: Espresso Sorte {i+20}.','espresso') for i in range(12)]; f(D,'Z1','Vor dem Entkalken den Tank leeren, das Sieb ausbauen und die Dichtung prüfen.','espresso'); f(D,'Z2','Regel 7B gilt nur abends, wenn die Maschine schon länger als eine Stunde läuft.','mahlgrad'); f(D,'Z3','Regel 8 gilt für alle Tage.','mahlgrad'); sch(D,o+'/daten.json')
+    r=[[y['id'] for y in json.loads(run('suchen',o,x).stdout)['aussagen']] for x in('Was mache ich beim Espresso vor dem Entkalken?','Wann gilt Regel 7B?','Kurzer aus der Maschine entkalken')]; return 'seltene Wörter entscheiden',[x[0] for x in r]==['Z1','Z2','Z1'],str(r)
+T+=[grenzen,rang]
 T+=[start('crm'),start('linkedin')]
 with ThreadPoolExecutor(8) as ex: E=list(ex.map(lambda t:t(),T))
 for n,ok,t in E: print('ok    ' if ok else 'FEHLER',n,'' if ok else t)
